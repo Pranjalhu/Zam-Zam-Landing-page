@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-# Pull latest code from GitHub and restart (settings, photos & stats in data/ are kept)
+# Pull the latest code, build it next to the running site, then swap it in.
+# The site keeps running during the build; only the final restart takes ~1-2 seconds.
+# Settings, photos and stats in data/ are never touched.
 set -e
 cd "$(dirname "$0")/.."
-# Ignore any saved GitHub token from other projects (it may not have access to this repo)
+APP_DIR="$(pwd)"
 git -c credential.helper= pull
-npm ci --omit=dev
-pm2 restart zamzam-landing --update-env
+npm ci
+set -a; . ./.env; set +a
+DATA_DIR="$APP_DIR/data" npm run build
+npm run release
+pm2 restart ecosystem.config.js --update-env
 echo "Updated."

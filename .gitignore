@@ -1,4 +1,10 @@
 node_modules/
+.next/
+.next-build/
+.next-live/
+.next-old/
 .env
 data/
 *.tmp
+next-env.d.ts
+*.tsbuildinfo
