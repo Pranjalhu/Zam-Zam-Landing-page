@@ -14,7 +14,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   const { id } = await params;
   const b = getSettings().buttons.find((x) => x.id === id && x.enabled);
   const url = b ? safeUrl(b.url) : '#';
-  if (!b || url === '#') return NextResponse.redirect(new URL('/', req.url), { status: 302, headers: H });
+  if (!b || url === '#') return new NextResponse(null, { status: 302, headers: { ...H, Location: '/' } });
   if (!isBot(req) && !limited(ipOf(req))) { recordClick(b.id); liveClick(b.id); }
-  return new NextResponse(null, { status: 302, headers: { ...H, Location: url.startsWith('/') ? new URL(url, req.url).toString() : url } });
+  return new NextResponse(null, { status: 302, headers: { ...H, Location: url } });
 }
