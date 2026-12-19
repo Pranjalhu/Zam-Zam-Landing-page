@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Panel</title>
+<link rel="stylesheet" href="/assets/fa/css/all.min.css">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--g:#f5b921;--bg:#0b0b0b;--c:#151515;--b:#2a2a2a;--t:#eee;--m:#999}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:90px}
+header{position:sticky;top:0;z-index:5;background:#000;border-bottom:1px solid var(--b);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header b{color:var(--g);font-size:16px}
+header a,header button{color:var(--m);background:none;border:0;font-size:13px;cursor:pointer;text-decoration:none}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--b);position:sticky;top:49px;background:var(--bg);z-index:4}
+nav button{flex:none;background:var(--c);color:var(--t);border:1px solid var(--b);border-radius:20px;padding:7px 14px;cursor:pointer;font-size:13px}
+nav button.on{background:var(--g);color:#000;border-color:var(--g);font-weight:600}
+main{max-width:760px;margin:0 auto;padding:14px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:14px}
+.card h3{font-size:15px;color:var(--g);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+label{display:block;font-size:12px;color:var(--m);margin:10px 0 4px}
+input[type=text],input[type=url],input[type=password],textarea,select{width:100%;background:#0a0a0a;border:1px solid var(--b);color:var(--t);border-radius:8px;padding:10px;font-size:14px}
+textarea{min-height:70px;resize:vertical}
+input[type=color]{width:46px;height:38px;border:1px solid var(--b);border-radius:8px;background:#0a0a0a;padding:2px}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.row>div{flex:1;min-width:120px}
+.colors{display:flex;gap:14px;flex-wrap:wrap}.colors label{margin-top:6px}
+.btn{background:var(--g);color:#000;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:14px}
+.btn.sec{background:#222;color:var(--t);border:1px solid var(--b)}
+.btn.red{background:#3a1212;color:#ff8a8a;border:1px solid #5a2020}
+.btn.sm{padding:6px 10px;font-size:12px}
+.tog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t);cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--g)}
+.img{display:flex;gap:10px;align-items:center;margin-top:4px}
+.img .pv{width:64px;height:64px;border-radius:8px;background:#000 center/cover no-repeat;border:1px solid var(--b);flex:none}
+.img .u{flex:1;min-width:0}.img .acts{display:flex;gap:6px;margin-top:6px}
+.save{position:fixed;left:0;right:0;bottom:0;background:#000;border-top:1px solid var(--b);padding:12px;display:flex;gap:10px;justify-content:center;z-index:6}
+.save .btn{min-width:160px}
+#msg{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#1d3a1d;color:#9f9;padding:10px 18px;border-radius:8px;display:none;z-index:9}
+#msg.err{background:#3a1d1d;color:#f99}
+.bad{color:#ff8a8a;font-size:12px;margin-top:4px;display:none}
+.live{font-size:12px;color:#7ddc7d;display:flex;align-items:center;gap:6px}
+.save{align-items:center}
+.btnrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.quick{display:flex;flex-direction:column;gap:10px}
+.quick .q{display:flex;gap:8px;align-items:center}
+.quick .q b{flex:none;width:86px;font-size:13px;color:var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quick .q input{flex:1;min-width:0}
+input,textarea,select,button{font-family:inherit}
+input[type=text],textarea,select,input[type=password]{font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#0a0a0a;border:1px solid var(--b);border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--g)}.stat span{font-size:11px;color:var(--m)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;border-bottom:1px solid var(--b);text-align:left}th{color:var(--m);font-weight:500}
+.bars{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:10px}
+.bars div{flex:1;background:var(--g);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.bars div span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--m)}
+/* ---- Live area ---- */
+.ldot,.pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2ee66b;box-shadow:0 0 0 0 rgba(46,230,107,.7);animation:pl 1.6s infinite;vertical-align:middle;margin-right:2px}
+@keyframes pl{70%{box-shadow:0 0 0 9px rgba(46,230,107,0)}100%{box-shadow:0 0 0 0 rgba(46,230,107,0)}}
+.livehero{background:radial-gradient(ellipse at 50% 0%,rgba(46,230,107,.16),transparent 60%),linear-gradient(160deg,#12160f,#0b0b0b);border:1px solid #1f5a33;border-radius:16px;padding:18px 14px 14px;margin-bottom:14px;text-align:center}
+.lh-top{font-size:12px;letter-spacing:2px;color:#2ee66b;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.lh-time{color:var(--m);font-weight:400;letter-spacing:0;margin-left:6px}
+.lh-num{font-size:64px;font-weight:800;line-height:1.1;color:#fff;margin-top:6px;font-variant-numeric:tabular-nums}
+.lh-lbl{color:var(--m);font-size:13px;margin-bottom:14px}
+.lh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lh-grid div{background:rgba(0,0,0,.35);border:1px solid var(--b);border-radius:10px;padding:9px 4px}
+.lh-grid b{display:block;font-size:19px;color:var(--g);font-variant-numeric:tabular-nums}.lh-grid span{font-size:10.5px;color:var(--m)}
+.rng{display:flex;gap:4px;flex-wrap:wrap}.rng .btn{padding:4px 8px;font-size:11px}
+.card h3{flex-wrap:wrap}
+.lchart{display:flex;align-items:flex-end;gap:2px;height:140px;margin-top:6px;border-bottom:1px solid var(--b)}
+.lc{flex:1;height:100%;position:relative;display:flex;align-items:flex-end}
+.lc i{display:block;width:100%;background:linear-gradient(180deg,var(--g),#a87a0c);border-radius:2px 2px 0 0;min-height:1px}
+.lc s{position:absolute;left:50%;width:6px;height:6px;margin:0 0 -3px -3px;border-radius:50%;background:#2ee66b}
+.lc-axis{display:flex;justify-content:space-between;font-size:10px;color:var(--m);margin-top:4px}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--m);margin-top:8px}
+.lg-bar{display:inline-block;width:10px;height:10px;background:var(--g);border-radius:2px;vertical-align:-1px}
+.lg-dot{display:inline-block;width:8px;height:8px;background:#2ee66b;border-radius:50%}
+.feed div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--b);font-size:13px}
+.feed small{color:var(--m);flex:none}
+#login{max-width:360px;margin:15vh auto;padding:20px}
+.hint{font-size:12px;color:var(--m);margin-top:6px}
+.row>.iconpv{flex:none;min-width:0}
+.iconpv{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid var(--b);border-radius:8px;color:var(--g);flex:none}
+</style>
+</head>
+<body>
+<div id="login" style="display:none">
+  <div class="card">
+    <h3>Admin Login</h3>
+    <label>Password</label><input type="password" id="pw" autocomplete="current-password">
+    <div style="margin-top:14px"><button class="btn" id="loginBtn" style="width:100%">Login</button></div>
+  </div>
+</div>
+<div id="app" style="display:none">
+  <header><b><i class="fas fa-camera"></i> Admin Panel</b>
+    <div><a href="/" target="_blank"><i class="fas fa-eye"></i> Site dekhein</a> &nbsp; <button id="logout"><i class="fas fa-right-from-bracket"></i></button></div>
+  </header>
+  <nav id="tabs"></nav>
+  <main id="view"></main>
+  <div class="save" id="saveBar"><span class="live" id="liveTxt"></span><button class="btn" id="saveBtn"><i class="fas fa-floppy-disk"></i> Save karein</button></div>
+</div>
+<div id="msg"></div>
+<input type="file" id="file" accept="image/*" style="display:none">
+<script src="admin.js"></script>
+</body>
+</html>
