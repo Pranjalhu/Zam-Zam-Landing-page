@@ -20,7 +20,6 @@ export async function generateMetadata(): Promise<Metadata> {
     description: s.brand.metaDescription,
     ...(SITE ? { metadataBase: new URL(SITE) } : {}),
     openGraph: { type: 'website', title: s.brand.pageTitle, description: s.brand.metaDescription, ...(og ? { images: [abs(safeUrl(og))] } : {}) },
-    icons: { icon: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#070707" stroke="#f5b921" stroke-width="4"/><text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-style="italic" fill="#f5b921">Z</text></svg>') },
   };
 }
 export async function generateViewport(): Promise<Viewport> {
