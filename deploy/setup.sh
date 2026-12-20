@@ -23,6 +23,12 @@ if [ ! -f .env ]; then
   echo ">>> Admin password: $PW   (saved in $APP_DIR/.env)"
 fi
 PORT="$(grep -E '^PORT=' .env | cut -d= -f2)"; PORT="${PORT:-3011}"
+# If another app (e.g. a docker container) already uses this port, pick the next free one
+if ss -ltn | grep -q ":$PORT " && ! pm2 describe zamzam-landing >/dev/null 2>&1; then
+  while ss -ltn | grep -q ":$PORT "; do PORT=$((PORT+1)); done
+  sed -i "s/^PORT=.*/PORT=$PORT/" .env
+  echo ">>> Port busy — using free port $PORT"
+fi
 
 mkdir -p data/uploads data/cache /var/cache/nginx
 echo ">>> Installing packages and building (2-4 minutes)..."
